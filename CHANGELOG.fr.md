@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=f835a8fdd1b8b5e96c44583d53733efaf22e03b1cecb4839b5964abac7302efe -->
+<!-- phil-dev source-sha256=2d9f482a4b840ceeaf29833dd841db29d7729354bebe3c0788736e6b7bf93144 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -7,7 +7,14 @@ Tous les changements notables de `tilttek/homebrew-hub` seront consignés dans c
 
 Les mises à jour devraient suivre les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
 
-## 0.1.0-alpha - 2026-11-28
+## Non publié
+
+### Sécurité
+
+- Exige `tilttek/table-rules` 0.1.1-alpha, qui n'accepte plus les versions de `tilttek/rpg-systems` antérieures à son
+  correctif de sécurité ; les versions antérieures ne sont plus acceptées.
+
+## 0.1.0-alpha - 2026-11-29
 
 ### Ajouté
 
