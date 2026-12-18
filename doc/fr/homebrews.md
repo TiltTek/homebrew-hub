@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=b5560903656cb2bd1f06001782fbc16530c3defdb7f97ed5183810c0e4f9c9ff -->
+<!-- phil-dev source-sha256=77243929653c847a6cc5d1cf277256905d76649d1f40169f70a9bacbc0b2052c -->
 # Créations maison et adoption
 
 Une création maison est un ensemble de règles maison qu'un auteur partage sur le hub pour que n'importe quelle table les
@@ -20,19 +20,19 @@ la trouver, et une licence.
 | La note | Ce qui a changé depuis la dernière version, facultative. |
 | La licence | Une `Licence`. |
 
-Un brouillon contient au moins une règle ou une variante. Tout texte est de l'UTF-8 valide, sans caractères de contrôle ni
-caractères qui réordonnent le texte affiché. `Draft::fromRelease()` démarre un brouillon à partir d'une version publiée :
-le début d'un remix, ou de la version suivante.
+Un brouillon contient au moins une règle ou une variante. Tout texte est de l'UTF-8 valide, sans caractères de contrôle
+ni caractères qui réordonnent le texte affiché. `Draft::fromRelease()` démarre un brouillon à partir d'une version
+publiée : le début d'un remix, ou de la version suivante.
 
 ## Versions
 
 `HomebrewHub::publish()` crée la création maison avec sa version 1 quand aucune création n'a l'identifiant — un
 identifiant de 48 caractères au plus — et publie sinon la version suivante. Seul son auteur la publie. Une version n'est
 jamais modifiée une fois publiée ; la création prend le titre, le résumé et les étiquettes du dernier brouillon. Les
-mêmes règles, variantes, système et licence que la dernière version sont refusés, quelle que soit la note ; un changement
-de licence seul est une version. Une création maison contient 50 versions au plus. `HomebrewHub::release()` en lit une, et
-`HomebrewHub::diff()` dit ce qui a changé entre deux, dans un sens ou dans l'autre : les règles ajoutées, retirées,
-déplacées et modifiées, ligne par ligne, les variantes et le système.
+mêmes règles, variantes, système et licence que la dernière version sont refusés, quelle que soit la note ; un
+changement de licence seul est une version. Une création maison contient 50 versions au plus. `HomebrewHub::release()`
+en lit une, et `HomebrewHub::diff()` dit ce qui a changé entre deux, dans un sens ou dans l'autre : les règles ajoutées,
+retirées, déplacées et modifiées, ligne par ligne, les variantes et le système.
 
 ## Licences
 
@@ -97,6 +97,11 @@ règles d'une table, et la table suit la création :
 
 - les règles de la version rejoignent celles de la table sous l'identifiant de la création, un point et le leur :
   `gritty-healing.rest`. Les règles propres de la table et celles d'autres créations restent telles quelles ;
+- l'abonnement garde les identifiants des règles que la version a apportées, et seules celles-là sont remplacées ou
+  retirées plus tard : une règle que la table a nommée `gritty-healing.house` elle-même, ou les règles d'une création
+  `gritty-healing.extra`, restent ;
+- une version qui apporte une règle de l'identifiant d'une règle que la table détient sans que l'abonnement l'ait
+  apportée est refusée ;
 - adopter une autre version de la même création — plus récente ou plus ancienne — met ses règles là où se trouvait la
   première règle de la version précédente, ou après les autres quand il n'en reste aucune ;
 - les variantes de la version rejoignent celles de la table ; le système de jeu de la version devient celui de la table
@@ -109,9 +114,9 @@ la version que la table détient est refusé, tout comme une création retirée 
 `tilttek/table-rules` refuse — trop de règles, une variante que le système de jeu n'offre pas, un livre de règles changé
 entre-temps — passe comme sa propre exception, et rien n'est gardé.
 
-`Adoption::drop()` cesse de suivre une création maison et retire ses règles de celles de la table ; les variantes qu'elle
-a apportées restent, pour que le maître de jeu les retire avec `tilttek/table-rules`. Une table laissée sans règle ni
-variante est refusée.
+`Adoption::drop()` cesse de suivre une création maison et retire les règles qu'elle a apportées de celles de la table ;
+les variantes qu'elle a apportées restent, pour que le maître de jeu les retire avec `tilttek/table-rules`. Une table
+laissée sans règle ni variante est refusée.
 
 ## Abonnements
 
@@ -128,7 +133,8 @@ variante est refusée.
 
 ## Paquets de contenu
 
-`Codec\DraftJson` écrit un brouillon dans un document JSON et le relit, pour exporter une version et l'importer ailleurs :
+`Codec\DraftJson` écrit un brouillon dans un document JSON et le relit, pour exporter une version et l'importer
+ailleurs :
 
 ```json
 {
