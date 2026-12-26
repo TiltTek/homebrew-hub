@@ -6,6 +6,12 @@ All notable changes to `tilttek/homebrew-hub` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.2.1-alpha - 2026-12-26
+
+### Security
+
+- Requires `tilttek/table-rules` 0.1.2-alpha, its latest security release; earlier versions are no longer accepted.
+
 ## 0.2.0-alpha - 2026-12-18
 
 `Subscription::adopting()` takes the rules the release brought, and a store of
